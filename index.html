@@ -120,7 +120,7 @@ tailwind.config = {
     <div class="text-center max-w-2xl mx-auto">
       <p class="tracking-[0.3em] uppercase text-xs text-rose font-medium">Book an Appointment</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Pick a service, pick a slot</h2>
-      <p class="text-ink/70 mt-3">Choose your service and a time that suits you. This demo form does not send a real booking anywhere yet.</p>
+      <p class="text-ink/70 mt-3">Choose your service and a time that suits you. Booked slots are shown crossed out, so you only see times that are still free.</p>
     </div>
 
     <div class="grid lg:grid-cols-5 gap-8 mt-10">
@@ -149,7 +149,7 @@ tailwind.config = {
         <textarea id="notesInput" rows="2" placeholder="e.g. gel removal, a reference photo, allergies..." class="w-full border rounded-lg px-3 py-2.5 bg-white mb-6"></textarea>
 
         <button type="submit" class="w-full bg-rose hover:bg-rose-dark text-white font-medium py-3 rounded-full transition">Confirm Booking</button>
-        <p class="text-xs text-ink/50 text-center mt-3">Demo only. In the live version, your booking goes straight to the salon.</p>
+        <p class="text-xs text-ink/50 text-center mt-3">Your booking goes straight to the salon. The salon confirms your slot on WhatsApp.</p>
       </form>
 
       <div class="lg:col-span-2">
@@ -176,7 +176,7 @@ tailwind.config = {
       <div class="w-14 h-14 mx-auto rounded-full bg-rose text-white flex items-center justify-center text-2xl">&#10003;</div>
       <h3 class="font-serif text-2xl font-bold mt-4">Booking requested!</h3>
       <p id="successText" class="text-ink/70 mt-2"></p>
-      <p class="text-xs text-ink/50 mt-3">This is a demo. No booking was sent anywhere. In the live version, the salon confirms your slot on WhatsApp.</p>
+      <p class="text-xs text-ink/50 mt-3">Your booking is saved. The salon confirms your slot on WhatsApp.</p>
       <button id="bookAgainBtn" class="mt-5 border border-ink rounded-full px-5 py-2.5 text-sm font-medium hover:bg-ink hover:text-white transition">Book another appointment</button>
     </div>
   </div>
@@ -228,7 +228,7 @@ tailwind.config = {
     </div>
   </div>
   <div class="border-t border-white/10 py-4 text-center text-xs text-white/50 px-4">
-    Sample demo built for Anicure by Faizan Ali, full stack developer. No booking is sent anywhere from this page yet. In the live version, bookings go straight to the salon.
+    Sample website built for Anicure by Faizan Ali, full stack developer. Bookings from this page go straight to the salon.
   </div>
 </footer>
 
@@ -329,6 +329,31 @@ const dateInput = document.getElementById('dateInput');
 const today = new Date();
 const iso = today.toISOString().split('T')[0];
 dateInput.min = iso;
+dateInput.value = iso;
+
+// Booking API (Google Apps Script web app, connected to the Anicure Salon Bookings sheet)
+const API_URL = 'https://script.google.com/macros/s/AKfycbz_Ng4TSSWrn_B7shZQKd0w-Oj5SK7UOeKxS18hu_rjktVNHxKeEf636u04xlb-iusWlg/exec';
+let bookedSlots = [];
+async function refreshAvailability() {
+  const date = dateInput.value;
+  if (!date) return;
+  try {
+    const res = await fetch(API_URL + '?date=' + encodeURIComponent(date));
+    const data = await res.json();
+    bookedSlots = data.booked || [];
+  } catch (err) {
+    bookedSlots = [];
+  }
+  document.querySelectorAll('.slot-btn').forEach(b => {
+    const isBooked = bookedSlots.indexOf(b.textContent) !== -1;
+    b.disabled = isBooked;
+    b.classList.toggle('opacity-40', isBooked);
+    b.classList.toggle('line-through', isBooked);
+    if (isBooked) b.classList.remove('active');
+  });
+  if (selectedSlot && bookedSlots.indexOf(selectedSlot) !== -1) selectedSlot = null;
+  updateSummary();
+}
 
 function selectedService() {
   return SERVICES.find(s => s.id === serviceSelect.value);
@@ -341,8 +366,9 @@ function updateSummary() {
   document.getElementById('sumTime').textContent = selectedSlot || 'Not selected';
 }
 serviceSelect.addEventListener('change', updateSummary);
-dateInput.addEventListener('change', updateSummary);
+dateInput.addEventListener('change', () => { updateSummary(); refreshAvailability(); });
 updateSummary();
+refreshAvailability();
 
 // Book buttons on cards
 document.addEventListener('click', e => {
@@ -359,7 +385,7 @@ document.querySelectorAll('#mobileMenu a').forEach(a =>
   a.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
 
 // Submit
-document.getElementById('bookingForm').addEventListener('submit', e => {
+document.getElementById('bookingForm').addEventListener('submit', async e => {
   e.preventDefault();
   if (!selectedSlot) {
     alert('Please pick a time slot first.');
@@ -367,17 +393,43 @@ document.getElementById('bookingForm').addEventListener('submit', e => {
   }
   const s = selectedService();
   const name = document.getElementById('nameInput').value.trim();
-  document.getElementById('successText').textContent =
-    'Thanks ' + name + '! Your ' + s.name + ' is requested for ' + dateInput.value + ' at ' + selectedSlot + '.';
-  document.getElementById('bookingForm').classList.add('hidden');
-  document.getElementById('bookingSuccess').classList.remove('hidden');
-  document.getElementById('bookingSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const phone = document.getElementById('phoneInput').value.trim();
+  const notes = document.getElementById('notesInput').value.trim();
+  // The date and time are sent with a leading apostrophe so the sheet stores
+  // them as text. Without it the sheet parses them as date and time values,
+  // and the availability check then misses the booking.
+  const safe = v => (/^[=+\-]/.test(v) ? "'" + v : v);
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ date: "'" + dateInput.value, time: "'" + selectedSlot, service: safe(s.name), name: safe(name), phone: safe(phone), notes: safe(notes) })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error('save failed');
+    document.getElementById('successText').textContent =
+      'Thanks ' + name + '! Your ' + s.name + ' is requested for ' + dateInput.value + ' at ' + selectedSlot + '.';
+    document.getElementById('bookingForm').classList.add('hidden');
+    document.getElementById('bookingSuccess').classList.remove('hidden');
+    document.getElementById('bookingSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    refreshAvailability();
+  } catch (err) {
+    alert('Sorry, your booking could not be saved. Please try again or message the salon on Instagram.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Confirm Booking';
+  }
 });
 document.getElementById('bookAgainBtn').addEventListener('click', () => {
   document.getElementById('bookingForm').reset();
   selectedSlot = null;
   document.querySelectorAll('.slot-btn').forEach(x => x.classList.remove('active'));
+  dateInput.value = iso;
   updateSummary();
+  refreshAvailability();
   document.getElementById('bookingSuccess').classList.add('hidden');
   document.getElementById('bookingForm').classList.remove('hidden');
 });
