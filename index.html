@@ -51,6 +51,7 @@ tailwind.config = {
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
       <a href="#top" class="hover:text-rose">Home</a>
       <a href="#services" class="hover:text-rose">Services</a>
+      <a href="#reviews" class="hover:text-rose">Reviews</a>
       <a href="#visit" class="hover:text-rose">Visit Us</a>
       <a href="#contact" class="hover:text-rose">Contact</a>
     </nav>
@@ -64,6 +65,7 @@ tailwind.config = {
   <div id="mobileMenu" class="hidden md:hidden border-t bg-white px-6 py-4 flex flex-col gap-3 text-sm font-medium">
     <a href="#top" class="hover:text-rose">Home</a>
     <a href="#services" class="hover:text-rose">Services</a>
+    <a href="#reviews" class="hover:text-rose">Reviews</a>
     <a href="#visit" class="hover:text-rose">Visit Us</a>
     <a href="#contact" class="hover:text-rose">Contact</a>
   </div>
@@ -110,6 +112,94 @@ tailwind.config = {
   <div class="mt-8 bg-sand rounded-2xl px-6 py-5 text-center">
     <p class="font-medium">Also available in salon</p>
     <p class="text-ink/70 text-sm mt-1">Eyebrow Shaping &middot; Head Spa &middot; Full Body Massage &middot; Waxing - ask in salon or on Instagram.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="bg-white border-y">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center max-w-2xl mx-auto">
+      <p class="tracking-[0.3em] uppercase text-xs text-rose font-medium">Reviews</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">What our clients say</h2>
+      <p class="text-ink/70 mt-3">Rated 5.0 from 16 reviews on <a class="text-rose hover:underline" href="https://www.fresha.com/a/anicure-salon-beauty-abu-dhabi-damac-oceanscape-tower-b2fijc8x" target="_blank" rel="noopener">Fresha</a></p>
+      <div class="mt-2 text-amber-400 text-xl tracking-widest">★★★★★</div>
+    </div>
+
+    <div class="relative mt-10">
+      <div id="reviewTrack" class="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">Absolutely amazing! So happy with how my eyebrow wax and tint turned out. Definitely coming again.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">K</span>
+            <div>
+              <p class="font-medium text-sm">Ms. Kendall Zietsman</p>
+              <p class="text-xs text-ink/60">Eyebrow wax &amp; tint &middot; 5 days ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">Great service and staff. Recommended.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">R</span>
+            <div>
+              <p class="font-medium text-sm">Rasha</p>
+              <p class="text-xs text-ink/60">Lash extension promo &middot; 6 days ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">Amazing, fast, thorough. Overall great experience. In and out in less than 1.5 hours.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">A</span>
+            <div>
+              <p class="font-medium text-sm">Andreea M</p>
+              <p class="text-xs text-ink/60">2 services &middot; 1 month ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">Tried the new Korean head spa. Amazing treat! So relaxing. Eyelash extensions and manicure as always top quality.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">I</span>
+            <div>
+              <p class="font-medium text-sm">Indr&#279; B</p>
+              <p class="text-xs text-ink/60">Korean head spa, lashes &amp; manicure &middot; 1 month ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">I love coming here. Great service as always.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">N</span>
+            <div>
+              <p class="font-medium text-sm">Natasa</p>
+              <p class="text-xs text-ink/60">3 services &middot; 2 months ago</p>
+            </div>
+          </div>
+        </article>
+        <article class="review-card snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-cream rounded-2xl p-6 shadow-sm flex flex-col">
+          <div class="text-amber-400 tracking-widest">★★★★★</div>
+          <p class="mt-3 text-ink/80 flex-1">J&rsquo;ai &eacute;t&eacute; tr&egrave;s bien accueilli et chouchout&eacute;. Merci encore.</p>
+          <div class="flex items-center gap-3 mt-5 pt-4 border-t border-ink/10">
+            <span class="w-10 h-10 rounded-full bg-rose-light text-rose font-serif font-bold flex items-center justify-center shrink-0">A</span>
+            <div>
+              <p class="font-medium text-sm">AWA N</p>
+              <p class="text-xs text-ink/60">Lash extension promo &middot; 2 months ago</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="flex items-center justify-center gap-4 mt-6">
+        <button id="revPrev" aria-label="Previous reviews" class="w-10 h-10 rounded-full border border-ink/20 bg-white text-lg leading-none hover:bg-ink hover:text-white transition">&#8249;</button>
+        <div id="revDots" class="flex gap-2"></div>
+        <button id="revNext" aria-label="Next reviews" class="w-10 h-10 rounded-full border border-ink/20 bg-white text-lg leading-none hover:bg-ink hover:text-white transition">&#8250;</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -214,6 +304,7 @@ tailwind.config = {
       <p class="font-medium tracking-wide">Explore</p>
       <ul class="mt-3 space-y-2 text-white/70">
         <li><a href="#services" class="hover:text-white">Services</a></li>
+        <li><a href="#reviews" class="hover:text-white">Reviews</a></li>
         <li><a href="#book" class="hover:text-white">Book an Appointment</a></li>
         <li><a href="#visit" class="hover:text-white">Visit Us</a></li>
       </ul>
@@ -423,6 +514,34 @@ document.getElementById('bookAgainBtn').addEventListener('click', () => {
   document.getElementById('bookingSuccess').classList.add('hidden');
   document.getElementById('bookingForm').classList.remove('hidden');
 });
+
+// Reviews carousel (light scroll-snap carousel, no heavy animation)
+const track = document.getElementById('reviewTrack');
+const dotsWrap = document.getElementById('revDots');
+function cardWidth() {
+  const c = track.querySelector('.review-card');
+  if (!c) return 320;
+  const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+  return c.offsetWidth + gap;
+}
+for (let i = 0; i < track.children.length; i++) {
+  const d = document.createElement('button');
+  d.className = 'rev-dot w-2.5 h-2.5 rounded-full bg-ink/20 transition';
+  d.setAttribute('aria-label', 'Go to review ' + (i + 1));
+  d.addEventListener('click', () => { track.scrollTo({ left: i * cardWidth(), behavior: 'smooth' }); });
+  dotsWrap.appendChild(d);
+}
+function updateDots() {
+  const i = Math.round(track.scrollLeft / cardWidth());
+  dotsWrap.querySelectorAll('.rev-dot').forEach((d, j) => {
+    d.classList.toggle('bg-rose', j === i);
+    d.classList.toggle('bg-ink/20', j !== i);
+  });
+}
+track.addEventListener('scroll', updateDots, { passive: true });
+document.getElementById('revPrev').addEventListener('click', () => track.scrollBy({ left: -cardWidth(), behavior: 'smooth' }));
+document.getElementById('revNext').addEventListener('click', () => track.scrollBy({ left: cardWidth(), behavior: 'smooth' }));
+updateDots();
 </script>
 </body>
 </html>
