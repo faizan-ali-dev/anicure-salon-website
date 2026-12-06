@@ -42,7 +42,7 @@ tailwind.config = {
 </div>
 
 <!-- NAVBAR -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm">
+<header class="sticky top-0 z-50 bg-white sm:bg-white/95 sm:backdrop-blur shadow-sm">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
     <a href="#top" class="flex flex-col leading-none">
       <span class="font-serif text-2xl font-bold tracking-wide">Anicure</span>
@@ -71,7 +71,7 @@ tailwind.config = {
 
 <!-- HERO -->
 <section id="top" class="relative">
-  <img src="https://cdn.beshare.pro/properties/photos/4to4bpzpxag9kn4km3hu4socsfgm" alt="Inside Anicure salon" class="w-full h-[480px] sm:h-[560px] object-cover">
+  <img src="https://cdn.beshare.pro/properties/photos/4to4bpzpxag9kn4km3hu4socsfgm" alt="Inside Anicure salon" fetchpriority="high" decoding="async" class="w-full h-[480px] sm:h-[560px] object-cover">
   <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10 flex items-center">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full text-white">
       <p class="tracking-[0.3em] uppercase text-xs sm:text-sm text-rose-light mb-3">Abu Dhabi &middot; Al Reem Island</p>
@@ -250,13 +250,13 @@ const SERVICES = [
     img: 'https://www.naludamagazine.com/wp-content/uploads/2024/06/naluda-Hair-Styles-for-Women.jpg',
     desc: 'Cut and finish by our stylists, for every hair type.' },
   { id: 'blow-dry', name: 'Blow Dry & Styling', cat: 'hair', catLabel: 'Hair', mins: 45,
-    img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80',
     desc: 'Smooth blow dry and styling for any occasion.' },
   { id: 'lash-extensions', name: 'Lash Extensions', cat: 'lashes', catLabel: 'Lashes & Brows', mins: 90,
     img: 'https://pub-c345054bef6b4004b7bbaae4aa337f2c.r2.dev/18067-2616/page/service-eyelash-75010.jpg',
     desc: 'Full, natural looking lashes that last for weeks.' },
   { id: 'facial', name: 'Facial', cat: 'skin', catLabel: 'Skin & Spa', mins: 60,
-    img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80',
+    img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80',
     desc: 'Deep cleanse, mask and glow facial for fresh skin.' }
 ];
 
@@ -270,7 +270,7 @@ function renderServices(filter) {
     const card = document.createElement('div');
     card.className = 'service-card group relative rounded-lg overflow-hidden shadow-md ring-1 ring-ink/5 hover:shadow-xl transition duration-300 aspect-[4/3] cursor-pointer';
     card.innerHTML =
-      '<img src="' + s.img + '" alt="' + s.name + '" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105">' +
+      '<img src="' + s.img + '" alt="' + s.name + '" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105">' +
       '<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 group-focus-within:opacity-100 transition duration-300"></div>' +
       '<button class="book-service absolute top-5 left-1/2 -translate-x-1/2 bg-white text-ink text-sm font-medium px-6 py-2.5 rounded-lg shadow-lg opacity-100 translate-y-0 sm:opacity-0 sm:-translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 focus:opacity-100 focus:translate-y-0 transition duration-300 hover:bg-rose hover:text-white" data-id="' + s.id + '">Book Now</button>' +
       '<div class="absolute bottom-0 left-0 right-0 p-5 text-white opacity-100 translate-y-0 sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:translate-y-0 transition duration-300">' +
