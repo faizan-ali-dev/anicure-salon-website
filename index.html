@@ -38,7 +38,7 @@ tailwind.config = {
 
 <!-- SAMPLE DEMO BANNER -->
 <div class="bg-ink text-white text-center text-xs sm:text-sm tracking-wide px-4 py-2">
-  SAMPLE DEMO PAGE - Services, prices and hours are placeholders. They will be replaced with Anicure&rsquo;s real menu before the page goes live.
+  SAMPLE DEMO PAGE - Services and hours are placeholders. They will be replaced with Anicure&rsquo;s real menu before the page goes live.
 </div>
 
 <!-- NAVBAR -->
@@ -94,7 +94,7 @@ tailwind.config = {
   <div class="text-center max-w-2xl mx-auto">
     <p class="tracking-[0.3em] uppercase text-xs text-rose font-medium">Our Services</p>
     <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">What we do best</h2>
-    <p class="text-ink/70 mt-3">Every service below shows a sample price. Anicure&rsquo;s real menu and prices will replace these before launch.</p>
+    <p class="text-ink/70 mt-3">Take a look at what we offer. Anicure&rsquo;s real menu will replace these before launch.</p>
   </div>
 
   <div class="flex flex-wrap justify-center gap-2 mt-8">
@@ -109,9 +109,8 @@ tailwind.config = {
 
   <div class="mt-8 bg-sand rounded-2xl px-6 py-5 text-center">
     <p class="font-medium">Also available in salon</p>
-    <p class="text-ink/70 text-sm mt-1">Eyebrow Shaping &middot; Head Spa &middot; Full Body Massage &middot; Waxing - ask in salon or on Instagram for prices.</p>
+    <p class="text-ink/70 text-sm mt-1">Eyebrow Shaping &middot; Head Spa &middot; Full Body Massage &middot; Waxing - ask in salon or on Instagram.</p>
   </div>
-  <p class="text-xs text-ink/50 text-center mt-4">* Sample prices shown for the demo only. Real prices come from Anicure&rsquo;s own menu.</p>
 </section>
 
 <!-- BOOKING -->
@@ -159,9 +158,7 @@ tailwind.config = {
             <div class="flex justify-between gap-4"><dt class="text-white/60">Service</dt><dd id="sumService" class="text-right font-medium">Not selected</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-white/60">Date</dt><dd id="sumDate" class="text-right font-medium">Not selected</dd></div>
             <div class="flex justify-between gap-4"><dt class="text-white/60">Time</dt><dd id="sumTime" class="text-right font-medium">Not selected</dd></div>
-            <div class="flex justify-between gap-4 border-t border-white/20 pt-3"><dt class="text-white/60">Price*</dt><dd id="sumPrice" class="text-right font-medium">-</dd></div>
           </dl>
-          <p class="text-xs text-white/50 mt-5">* Sample price. The salon confirms the final price when your booking is accepted.</p>
         </div>
         <div class="bg-rose-light rounded-2xl p-6 mt-4">
           <h4 class="font-medium">Opening hours</h4>
@@ -234,31 +231,31 @@ tailwind.config = {
 
 <script>
 const SERVICES = [
-  { id: 'classic-manicure', name: 'Classic Manicure', cat: 'nails', catLabel: 'Nails', price: 50, mins: 45,
+  { id: 'classic-manicure', name: 'Classic Manicure', cat: 'nails', catLabel: 'Nails', mins: 45,
     img: 'https://happynailssc.com/template07/images/happynailssc/service-15.jpg',
     desc: 'Shape, cuticle care and a clean polish finish.' },
-  { id: 'gel-manicure', name: 'Gel Manicure', cat: 'nails', catLabel: 'Nails', price: 90, mins: 60,
+  { id: 'gel-manicure', name: 'Gel Manicure', cat: 'nails', catLabel: 'Nails', mins: 60,
     img: 'https://d375139ucebi94.cloudfront.net/region2/gb/152559/service_photos/89eb59a8c7264eb59b25a1a81b0c84df.jpeg',
     desc: 'Long lasting gel colour with a glossy finish.' },
-  { id: 'classic-pedicure', name: 'Classic Pedicure', cat: 'nails', catLabel: 'Nails', price: 60, mins: 45,
+  { id: 'classic-pedicure', name: 'Classic Pedicure', cat: 'nails', catLabel: 'Nails', mins: 45,
     img: 'https://miraflow-cms.s3.us-west-2.amazonaws.com/pedicure-experience.png',
     desc: 'Soak, scrub, shape and polish for happy feet.' },
-  { id: 'mani-pedi', name: 'Manicure & Pedicure', cat: 'nails', catLabel: 'Nails', price: 100, mins: 90,
+  { id: 'mani-pedi', name: 'Manicure & Pedicure', cat: 'nails', catLabel: 'Nails', mins: 90,
     img: 'https://d375139ucebi94.cloudfront.net/region2/gb/180174/service_photos/ccd3475d31cd4ca390403d97de6e5085.jpeg',
     desc: 'The full hand and foot treatment in one visit.' },
-  { id: 'nail-art', name: 'Nail Art & Design', cat: 'nails', catLabel: 'Nails', price: 80, mins: 60,
+  { id: 'nail-art', name: 'Nail Art & Design', cat: 'nails', catLabel: 'Nails', mins: 60,
     img: 'https://afranails.com/img/2149936847.jpg',
     desc: 'Custom art, French tips and creative designs.' },
-  { id: 'haircut', name: 'Haircut', cat: 'hair', catLabel: 'Hair', price: 110, mins: 45,
+  { id: 'haircut', name: 'Haircut', cat: 'hair', catLabel: 'Hair', mins: 45,
     img: 'https://www.naludamagazine.com/wp-content/uploads/2024/06/naluda-Hair-Styles-for-Women.jpg',
     desc: 'Cut and finish by our stylists, for every hair type.' },
-  { id: 'blow-dry', name: 'Blow Dry & Styling', cat: 'hair', catLabel: 'Hair', price: 90, mins: 45,
+  { id: 'blow-dry', name: 'Blow Dry & Styling', cat: 'hair', catLabel: 'Hair', mins: 45,
     img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
     desc: 'Smooth blow dry and styling for any occasion.' },
-  { id: 'lash-extensions', name: 'Lash Extensions', cat: 'lashes', catLabel: 'Lashes & Brows', price: 120, mins: 90,
+  { id: 'lash-extensions', name: 'Lash Extensions', cat: 'lashes', catLabel: 'Lashes & Brows', mins: 90,
     img: 'https://pub-c345054bef6b4004b7bbaae4aa337f2c.r2.dev/18067-2616/page/service-eyelash-75010.jpg',
     desc: 'Full, natural looking lashes that last for weeks.' },
-  { id: 'facial', name: 'Facial', cat: 'skin', catLabel: 'Skin & Spa', price: 110, mins: 60,
+  { id: 'facial', name: 'Facial', cat: 'skin', catLabel: 'Skin & Spa', mins: 60,
     img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80',
     desc: 'Deep cleanse, mask and glow facial for fresh skin.' }
 ];
@@ -271,20 +268,18 @@ function renderServices(filter) {
   grid.innerHTML = '';
   SERVICES.filter(s => filter === 'all' || s.cat === filter).forEach(s => {
     const card = document.createElement('div');
-    card.className = 'service-card bg-white rounded-2xl overflow-hidden shadow-sm';
+    card.className = 'service-card group bg-white rounded-3xl overflow-hidden shadow-md ring-1 ring-ink/5 hover:shadow-xl hover:-translate-y-1.5 transition duration-300';
     card.innerHTML =
-      '<img src="' + s.img + '" alt="' + s.name + '" class="w-full h-48 object-cover">' +
-      '<div class="p-5">' +
-        '<div class="flex items-center justify-between">' +
-          '<span class="text-[11px] tracking-[0.2em] uppercase text-rose font-medium">' + s.catLabel + '</span>' +
-          '<span class="text-xs text-ink/60">' + s.mins + ' min</span>' +
-        '</div>' +
-        '<h3 class="font-serif text-xl font-bold mt-2">' + s.name + '</h3>' +
-        '<p class="text-sm text-ink/70 mt-1">' + s.desc + '</p>' +
-        '<div class="flex items-center justify-between mt-4">' +
-          '<span class="font-medium">AED ' + s.price + '*</span>' +
-          '<button class="book-service bg-ink hover:bg-rose text-white text-sm px-4 py-2 rounded-full transition" data-id="' + s.id + '">Book</button>' +
-        '</div>' +
+      '<div class="relative overflow-hidden">' +
+        '<img src="' + s.img + '" alt="' + s.name + '" class="w-full h-52 object-cover transition duration-500 group-hover:scale-105">' +
+        '<span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-rose text-[11px] tracking-[0.2em] uppercase font-medium px-3 py-1 rounded-full">' + s.catLabel + '</span>' +
+      '</div>' +
+      '<div class="p-6">' +
+        '<span class="inline-block text-xs text-ink/60 bg-cream px-2.5 py-1 rounded-full">' + s.mins + ' min</span>' +
+        '<h3 class="font-serif text-2xl font-bold mt-3">' + s.name + '</h3>' +
+        '<p class="text-sm text-ink/70 mt-1.5 leading-relaxed">' + s.desc + '</p>' +
+        '<div class="h-px bg-ink/10 my-4"></div>' +
+        '<button class="book-service w-full bg-ink hover:bg-rose text-white text-sm font-medium px-4 py-2.5 rounded-full transition" data-id="' + s.id + '">Book</button>' +
       '</div>';
     grid.appendChild(card);
   });
@@ -304,7 +299,7 @@ const serviceSelect = document.getElementById('serviceSelect');
 SERVICES.forEach(s => {
   const opt = document.createElement('option');
   opt.value = s.id;
-  opt.textContent = s.name + ' - AED ' + s.price + '* (' + s.mins + ' min)';
+  opt.textContent = s.name + ' (' + s.mins + ' min)';
   serviceSelect.appendChild(opt);
 });
 
@@ -361,7 +356,6 @@ function selectedService() {
 function updateSummary() {
   const s = selectedService();
   document.getElementById('sumService').textContent = s ? s.name + ' (' + s.mins + ' min)' : 'Not selected';
-  document.getElementById('sumPrice').textContent = s ? 'AED ' + s.price + '*' : '-';
   document.getElementById('sumDate').textContent = dateInput.value || 'Not selected';
   document.getElementById('sumTime').textContent = selectedSlot || 'Not selected';
 }
