@@ -253,13 +253,13 @@ const SERVICES = [
     img: 'https://www.naludamagazine.com/wp-content/uploads/2024/06/naluda-Hair-Styles-for-Women.jpg',
     desc: 'Cut and finish by our stylists, for every hair type.' },
   { id: 'blow-dry', name: 'Blow Dry & Styling', cat: 'hair', catLabel: 'Hair', price: 90, mins: 45,
-    img: 'https://threadcurve.com/wp-content/uploads/2026/06/cutting-hair-he-always-asked-keep-long-because-length-never-b4de7x.jpg',
+    img: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80',
     desc: 'Smooth blow dry and styling for any occasion.' },
   { id: 'lash-extensions', name: 'Lash Extensions', cat: 'lashes', catLabel: 'Lashes & Brows', price: 120, mins: 90,
     img: 'https://pub-c345054bef6b4004b7bbaae4aa337f2c.r2.dev/18067-2616/page/service-eyelash-75010.jpg',
     desc: 'Full, natural looking lashes that last for weeks.' },
   { id: 'facial', name: 'Facial', cat: 'skin', catLabel: 'Skin & Spa', price: 110, mins: 60,
-    img: 'https://img.myloview.com/stickers/woman-having-facial-procedures-at-spa-700-68181685.jpg',
+    img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80',
     desc: 'Deep cleanse, mask and glow facial for fresh skin.' }
 ];
 
@@ -273,7 +273,7 @@ function renderServices(filter) {
     const card = document.createElement('div');
     card.className = 'service-card bg-white rounded-2xl overflow-hidden shadow-sm';
     card.innerHTML =
-      '<img src="' + s.img + '" alt="' + s.name + '" class="w-full h-48 object-cover" loading="lazy">' +
+      '<img src="' + s.img + '" alt="' + s.name + '" class="w-full h-48 object-cover">' +
       '<div class="p-5">' +
         '<div class="flex items-center justify-between">' +
           '<span class="text-[11px] tracking-[0.2em] uppercase text-rose font-medium">' + s.catLabel + '</span>' +
