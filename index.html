@@ -32,13 +32,19 @@ tailwind.config = {
   .filter-btn.active { background: #2B2320; color: #fff; }
   .service-card { transition: transform .25s ease, box-shadow .25s ease; }
   .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(43,35,32,.12); }
+  @keyframes banner-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 639px) {
+    .banner-track { animation: banner-scroll 18s linear infinite; }
+  }
 </style>
 </head>
 <body class="bg-cream text-ink">
 
 <!-- TOP BANNER -->
-<div class="bg-ink text-white text-center text-xs sm:text-sm tracking-wide px-4 py-2">
-  Anicure Salon &amp; Beauty • Abu Dhabi - Open Daily, 11:00 AM to 9:00 PM
+<div class="bg-ink text-white text-xs sm:text-sm sm:text-center tracking-wide px-4 py-2 overflow-hidden">
+  <div class="banner-track inline-block whitespace-nowrap">
+    <span>Anicure Salon &amp; Beauty • Abu Dhabi - Open Daily, 11:00 AM to 9:00 PM</span><span class="sm:hidden" aria-hidden="true"> &nbsp;•&nbsp; </span><span class="sm:hidden" aria-hidden="true">Anicure Salon &amp; Beauty • Abu Dhabi - Open Daily, 11:00 AM to 9:00 PM</span><span class="sm:hidden" aria-hidden="true"> &nbsp;•&nbsp; </span>
+  </div>
 </div>
 
 <!-- NAVBAR -->
@@ -539,9 +545,35 @@ function updateDots() {
   });
 }
 track.addEventListener('scroll', updateDots, { passive: true });
-document.getElementById('revPrev').addEventListener('click', () => track.scrollBy({ left: -cardWidth(), behavior: 'smooth' }));
-document.getElementById('revNext').addEventListener('click', () => track.scrollBy({ left: cardWidth(), behavior: 'smooth' }));
+document.getElementById('revPrev').addEventListener('click', () => { pauseAuto(); track.scrollBy({ left: -cardWidth(), behavior: 'smooth' }); });
+document.getElementById('revNext').addEventListener('click', () => { pauseAuto(); track.scrollBy({ left: cardWidth(), behavior: 'smooth' }); });
 updateDots();
+
+// Auto-scroll the reviews carousel, pausing while the user interacts
+let autoPaused = false;
+let resumeTimer = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pauseAuto(ms) {
+  autoPaused = true;
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => { autoPaused = false; }, ms || 5000);
+}
+track.addEventListener('pointerdown', () => pauseAuto(6000));
+track.addEventListener('mouseenter', () => { autoPaused = true; });
+track.addEventListener('mouseleave', () => { autoPaused = false; });
+dotsWrap.querySelectorAll('.rev-dot').forEach(d => d.addEventListener('click', () => pauseAuto()));
+document.addEventListener('visibilitychange', () => { autoPaused = document.hidden; });
+if (!reduceMotion) {
+  setInterval(() => {
+    if (autoPaused) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft >= maxScroll - 10) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      track.scrollBy({ left: cardWidth(), behavior: 'smooth' });
+    }
+  }, 4000);
+}
 </script>
 </body>
 </html>
